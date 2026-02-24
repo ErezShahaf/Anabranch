@@ -96,7 +96,7 @@ Create WebHook:
 
 URL: {your-ngrok-url}/webhooks/jira
 
-Events: Select Issue Created and Issue Updated.
+Events: Select Issue Createdd.
 
 
 ### 3. Execution
