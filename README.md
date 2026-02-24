@@ -64,6 +64,48 @@ The interaction becomes asynchronous by default:
 Developers review outcomes rather than initiate execution.
 
 ---
+## Getting Started
+### 1. Setup GitHub App
+Anabranch interacts with your code via a GitHub App to manage branches and PRs securely.
+
+Go to GitHub Settings > Developer Settings > GitHub Apps > New GitHub App.
+
+Permissions: * Repository permissions: Contents (Read & Write), Pull requests (Read & Write), Metadata (Read-only).
+
+Webhooks: Set to Active only if you want to listen to GitHub events; otherwise, deselect.
+
+Private Key: Generate a private key, download the .pem file, and save it to your project root.
+
+Install App: Click Install App in the sidebar and install it on the specific repositories you want Anabranch to manage.
+
+### 2. Setup Jira Webhook
+To allow Jira to "push" tickets to Anabranch for evaluation:
+
+Local Development: Start an ngrok tunnel to expose your local server:
+
+ngrok http 3000
+
+Copy the https forwarding URL provided by ngrok.
+
+Jira Settings: Navigate to Jira Settings > System > Advanced > WebHooks.
+
+Create WebHook:
+
+URL: {your-ngrok-url}/webhooks/jira
+
+Events: Select Issue Created and Issue Updated.
+
+
+### 3. Execution
+#### Ensure your .env file is configured
+
+#### Install dependencies
+npm install
+
+#### Start the server
+npm run start
+
+---
 
 ## How This Differs From Atlassian MCP
 
